@@ -1,0 +1,218 @@
+:root {
+  --cor-mesa: #2c1e16;
+  --cor-papel: #fdf6e3;
+  --cor-texto: #333333;
+  --cor-titulo: #5a1212;
+  --cor-dobra: rgba(0, 0, 0, 0.12);
+  --img-capa: url('../img/capaVerde.jpg');
+  --img-contracapa: url('../img/capaVerde.jpg');
+  --cor-texto-capa: #f8e7c1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background-color: var(--cor-mesa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  overflow: hidden;
+  transition: background-color 0.5s ease;
+}
+
+.livro {
+  position: relative;
+  width: 90vw;
+  max-width: 900px;
+  height: 75vh;
+  max-height: 600px;
+  perspective: 2000px;
+}
+
+.folha {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.folha.virada {
+  transform: rotateY(-180deg);
+}
+
+.frente,
+.verso {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  background-color: var(--cor-papel);
+  color: var(--cor-texto);
+  backface-visibility: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.frente h1,
+.frente h2,
+.verso h1,
+.verso h2 {
+  color: var(--cor-titulo);
+  margin-bottom: 15px;
+}
+
+.frente {
+  border-radius: 0 12px 12px 0;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 8%);
+}
+
+.verso {
+  transform: rotateY(180deg);
+  border-radius: 12px 0 0 12px;
+  background-image: linear-gradient(to left, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 8%);
+}
+
+.folha .verso {
+  pointer-events: none;
+}
+
+.folha.virada .frente {
+  pointer-events: none;
+}
+
+.folha.virada .verso {
+  pointer-events: auto;
+}
+
+.canto {
+  position: absolute;
+  bottom: 0;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.canto-direito {
+  right: 0;
+  border-radius: 0 0 12px 0;
+  background: linear-gradient(135deg, transparent 50%, var(--cor-dobra) 50%);
+}
+
+.canto-direito:hover {
+  width: 65px;
+  height: 65px;
+}
+
+.canto-esquerdo {
+  left: 0;
+  border-radius: 0 0 0 12px;
+  background: linear-gradient(225deg, transparent 50%, var(--cor-dobra) 50%);
+}
+
+.canto-esquerdo:hover {
+  width: 65px;
+  height: 65px;
+}
+
+.frente.capa {
+  background-image: var(--img-capa);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px;
+  overflow: hidden;
+}
+
+.frente.capa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.65) 100%);
+  border-radius: 0 12px 12px 0;
+  pointer-events: none;
+}
+
+.conteudo-capa {
+  position: relative;
+  z-index: 5;
+  padding: 25px 20px;
+  border: 2px solid rgba(255, 215, 0, 0.45);
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  backdrop-filter: blur(2px);
+}
+
+.titulo-capa {
+  color: var(--cor-texto-capa) !important;
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+  margin-bottom: 10px !important;
+}
+
+.subtitulo-capa {
+  color: var(--cor-texto-capa);
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.9;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+}
+
+.verso.contracapa {
+  padding: 0;
+  overflow: hidden;
+  background-image: var(--img-contracapa);
+  background-size: cover;
+  background-position: center;
+}
+
+.frente.capa .canto-direito {
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.35) 50%);
+}
+
+.verso.contracapa .canto-esquerdo {
+  background: linear-gradient(225deg, transparent 50%, rgba(255, 255, 255, 0.35) 50%);
+}
+
+.voltar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+}
+
+.voltar img {
+  width: 150px;
+  height: 70px;
+  display: block;
+}
+
+.voltar p {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  text-align: center;
+  font-size: 10px;
+  color: #2b180d;
+  font-weight: bold;
+}

@@ -1,0 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120b07;
+
+  background-image: radial-gradient(circle at 50% 50%, #1f130c 0%, #0d0704 100%);
+  display: flex;
+  justify-content: center;
+  font-family: Georgia, serif;
+}
+
+
+.estante-madeira {
+  width: 94%;
+  max-width: 1150px;
+  background-color: #26140a;
+
+  border-left: 28px solid #3b2010;
+  border-right: 28px solid #3b2010;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.95),
+    inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+
+.coroa-estante {
+  height: 180px;
+  background: linear-gradient(180deg, #4a2915 0%, #331b0d 70%, #241208 100%);
+  border-bottom: 20px solid #3b2010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+}
+
+.placa-titulo {
+  padding: 12px 40px;
+  border: 2px solid #b58924;
+  background: linear-gradient(180deg, #2b180d, #1a0e07);
+  border-radius: 4px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.placa-titulo h1 {
+  color: #e6c263;
+  font-size: 28px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+
+.prateleira {
+  position: relative;
+  height: 290px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  background: radial-gradient(circle at 50% 60%, #331c0f 0%, #170c06 90%);
+  border-bottom: 22px solid #452614;
+  box-shadow: inset 0 22px 30px rgba(0, 0, 0, 0.85),
+    0 8px 15px rgba(0, 0, 0, 0.6);
+}
+
+.nicho {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 28px;
+  gap: 8px;
+  border-right: 16px solid #3b2010;
+  box-shadow: inset 12px 0 20px rgba(0, 0, 0, 0.65);
+}
+
+.nicho:last-child {
+  border-right: none;
+}
+
+.livro-botao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 185px;
+  border-radius: 5px 5px 0 0;
+  text-decoration: none;
+  color: #faecc8;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+
+  box-shadow: inset 5px 0 8px rgba(255, 255, 255, 0.25),
+    inset -5px 0 10px rgba(0, 0, 0, 0.75),
+    5px 0 12px rgba(0, 0, 0, 0.75);
+  border-top: 5px solid #d4af37;
+  border-bottom: 5px solid #d4af37;
+
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  cursor: pointer;
+}
+
+
+.livro-botao::before,
+.livro-botao::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(212, 175, 55, 0.5);
+}
+
+.livro-botao::before {
+  top: 22px;
+}
+
+.livro-botao::after {
+  bottom: 22px;
+}
+
+
+.tamanho-m {
+  height: 165px;
+  width: 36px;
+  font-size: 13px;
+}
+
+.tamanho-g {
+  height: 205px;
+  width: 48px;
+  font-size: 15px;
+}
+
+.inclinada {
+  transform: rotate(-7deg);
+  margin-left: 10px;
+}
+
+.livro-botao:hover {
+  transform: translateY(-18px) scale(1.06);
+  box-shadow: 0 15px 30px rgba(255, 215, 0, 0.45),
+    inset 5px 0 10px rgba(255, 255, 255, 0.4);
+  z-index: 10;
+}
+
+
+.cor-vermelha {
+  background: linear-gradient(90deg, #591111, #9e1f1f, #420b0b);
+}
+
+.cor-azul {
+  background: linear-gradient(90deg, #10264a, #1e488a, #0b1933);
+}
+
+.cor-verde {
+  background: linear-gradient(90deg, #13381f, #226638, #0c2414);
+}
+
+.cor-couro {
+  background: linear-gradient(90deg, #4a2c14, #7d4b22, #331e0d);
+}
+
+.cor-roxa {
+  background: linear-gradient(90deg, #32134a, #5c2487, #210c33);
+}
+
+.cor-dourada {
+  background: linear-gradient(90deg, #6e5214, #b58924, #4a360b);
+}
+
+
+.pilha-decorativa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.livro-deitado {
+  width: 135px;
+  height: 22px;
+  border-radius: 3px;
+  border-left: 6px solid #f2e6c9;
+  border-right: 4px solid #d4af37;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.livro-deitado:nth-child(1) {
+  width: 120px;
+}
+
+.livro-deitado:nth-child(2) {
+  width: 130px;
+}
+
+.vela-decorativa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.chama {
+  width: 12px;
+  height: 22px;
+  background: radial-gradient(circle, #fff 10%, #ffae00 60%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 0 25px 10px rgba(255, 180, 0, 0.45);
+  animation: tremeluzir 1.5s infinite alternate;
+}
+
+.corpo-vela {
+  width: 24px;
+  height: 65px;
+  background: linear-gradient(90deg, #d9cbb8, #f7efe4, #b8a894);
+  border-radius: 3px 3px 0 0;
+}
+
+.castical {
+  width: 44px;
+  height: 12px;
+  background: linear-gradient(180deg, #d4af37, #7a5c12);
+  border-radius: 4px 4px 0 0;
+}
+
+@keyframes tremeluzir {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.rodape-estante {
+  height: 60px;
+  background: linear-gradient(180deg, #3b2010, #1a0d06);
+}
+
+.instruction {
+  position: absolute;
+  bottom: 0;
+  right: 20px;
+  z-index: 20;
+}
+
+.instruction img {
+  width: 150px;
+  height: 70px;
+  display: block;
+}
+
+.instruction p , .aviso p{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  text-align: center;
+  font-size: 10px;
+  color: #2b180d;
+  font-weight: bold;
+}
+
+.botao-audio {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  background-color: rgba(20, 13, 9, 0.85);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.botao-audio:hover {
+  background-color: #3b2010;
+  transform: scale(1.1);
+}
+
+.aviso img{
+  height: 500px;
+  display: block;
+}
+.aviso {
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Ajusta o centro exato do elemento */
+  z-index: 9999;
+  text-align: center;
+  padding: 20px;
+  border-radius: 8px;
+  pointer-events: none;
+
+  animation-name: desaparecer;
+  animation-duration: 0.6s;
+  animation-delay: 3s;
+  animation-fill-mode: both;
+}
+
+.aviso p{
+  font-size: xx-large;
+}
+
+@keyframes desaparecer {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

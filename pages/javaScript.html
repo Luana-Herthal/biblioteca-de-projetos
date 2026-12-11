@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Projetos em JavaScript</title>
+  <link rel="stylesheet" href="../style/booksStyle.css">
+</head>
+
+<!-- Define as cores das páginas E as imagens da capa e contracapa -->
+
+<body data-tema="verde">
+
+  <div class="voltar">
+    <a href="../main.html">
+      <img src="../img/pergaminhoInstrucoes.png" alt="imagem pergaminho">
+      <p>Voltar para a Biblioteca</p>
+    </a>
+  </div>
+
+  <div class="livro">
+
+    <!-- FOLHA 1: Capa e Página 1 no verso -->
+    <div class="folha">
+      <section class="frente capa">
+        <div class="conteudo-capa">
+          <h1 class="titulo-capa">JavaScript</h1>
+          <p class="subtitulo-capa">Volume I • Projetos</p>
+        </div>
+        <span class="canto canto-direito" title="Abrir livro"></span>
+      </section>
+
+      <section class="verso">
+        <span class="canto canto-esquerdo" title="Fechar livro"></span>
+      </section>
+    </div>
+
+    <div class="folha">
+      <section class="frente">
+        <h2>Indice</h2>
+        <a href="#projeto-1">1. Desafio Felipão(DIO)</a>
+        <span class="canto canto-direito" title="Fechar livro"></span>
+      </section>
+
+      <section class="verso">
+        <span class="canto canto-esquerdo" title="Fechar livro"></span>
+      </section>
+    </div>
+    <!-- FOLHA : Última página e Contracapa -->
+    <div class="folha">
+      <section class="frente projeto-js" id="projeto-1" data-url="https://raw.githubusercontent.com/Luana-Herthal/desafio-felipao/refs/heads/main/index.js">
+        <h2>Desafio Felipão (DIO)</h2>
+        <p>Desafio de lógica de programação em JavaScript proposto pelo Felipe Aguiar.</p>
+        <p>Classificador de nível de herói em JavaScript.</p>
+
+        <div class="saida-console"
+          style="background: #1e1e1e; color: #4ade80; padding: 12px; border-radius: 6px; font-family: monospace; margin-bottom: 10px; font-size: 0.9rem;">
+          <strong>Resultado:</strong>
+        </div>
+
+        <pre
+          style="background: #f4f4f5; color: #18181b; padding: 12px; border-radius: 6px; overflow-x: auto; max-height: 200px; font-size: 0.85rem;"><code class="codigo-fonte">Carregando código...</code></pre>
+
+        <span class="canto canto-direito" title="Fechar livro"></span>
+      </section>
+      <section class="verso contracapa">
+        <span class="canto canto-esquerdo" title="Reabrir livro"></span>
+      </section>
+    </div>
+
+  </div>
+
+  <script src="../script/booksScript.js"></script>
+  <script>
+    document.querySelectorAll('.projeto-js').forEach(async (secao) => {
+      const url = secao.getAttribute('data-url');
+      const caixaCodigo = secao.querySelector('.codigo-fonte');
+      const caixaSaida = secao.querySelector('.saida-console');
+
+      try {
+        const resposta = await fetch(url);
+        if (!resposta.ok) throw new Error('Arquivo não encontrado');
+
+        const codigo = await resposta.text();
+        caixaCodigo.textContent = codigo;
+
+        // Cria um console.log exclusivo para esta página do livro
+        const consoleIsolado = {
+          log: (...mensagens) => {
+            caixaSaida.innerHTML += '<br>' + mensagens.join(' ');
+          }
+        };
+
+        // Executa o código usando o console isolado desta seção
+        const executarProjeto = new Function('console', codigo);
+        executarProjeto(consoleIsolado);
+
+      } catch (erro) {
+        caixaCodigo.textContent = 'Erro ao carregar o código do GitHub.';
+      }
+    });
+  </script>
+
+</body>
+
+</html>
