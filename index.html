@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca de Projetos da Luana Herthal</title>
+  <link rel="icon" href="./img/icon.jpeg">
+  <link rel="stylesheet" href="./style/style.css">
+</head>
+
+<body>
+
+  <!-- Áudio e botão fixo -->
+  <audio id="musicaFundo" loop>
+    <source src="./audio/musicaFundo.mp3" type="audio/mpeg">
+  </audio>
+  <button id="btnAudio" class="botao-audio" title="Tocar / Pausar música">▶️</button>
+
+  <!-- ESTANTE CONSTRUÍDA EM CSS -->
+  <main class="estante-madeira">
+
+    <!-- Moldura superior (Topo da estante) -->
+    <header class="coroa-estante">
+      <div class="placa-titulo">
+        <h1>Biblioteca de Projetos da Luana</h1>
+      </div>
+    </header>
+
+    <!-- 4º ANDAR (Prateleira Superior) -->
+    <section class="prateleira">
+      <div class="nicho">
+        <a href="https://luana-herthal.github.io/Portifolio/" class="livro-botao cor-vermelha tamanho-g"><span>Quem eu
+            sou</span></a>
+        <a href="livro-topo-2.html" class="livro-botao cor-dourada"><span>Fotos</span></a>
+      </div>
+      <div class="nicho">
+        <div class="pilha-decorativa">
+          <div class="livro-deitado cor-azul"></div>
+          <div class="livro-deitado cor-couro"></div>
+          <div class="livro-deitado cor-vermelha"></div>
+        </div>
+      </div>
+      <div class="nicho">
+        <a href="livro-topo-4.html" class="livro-botao cor-verde tamanho-g"><span>Outros</span></a>
+      </div>
+    </section>
+
+    <!-- 3º ANDAR -->
+    <section class="prateleira">
+      <div class="nicho">
+        <a href="livro-3-1.html" class="livro-botao cor-couro tamanho-m"><span>Artigos</span></a>
+      </div>
+      <div class="nicho">
+        <a href="livro-3-2.html" class="livro-botao cor-verde tamanho-g"><span>Livros</span></a>
+        <a href="livro-3-3.html" class="livro-botao cor-couro"><span>Personagens</span></a>
+        <a href="livro-3-4.html" class="livro-botao cor-azul tamanho-m inclinada"><span>Designs</span></a>
+      </div>
+      <div class="nicho">
+        <div class="vela-decorativa">
+          <div class="chama"></div>
+          <div class="corpo-vela"></div>
+          <div class="castical"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2º ANDAR -->
+    <section class="prateleira">
+      <div class="nicho">
+        <a href="livro-2-1.html" class="livro-botao cor-azul tamanho-g"><span>Lua</span></a>
+        <a href="livro-2-2.html" class="livro-botao cor-roxa"><span>Godot</span></a>
+      </div>
+      <div class="nicho"></div>
+      <div class="nicho">
+        <a href="livro-2-3.html" class="livro-botao cor-couro tamanho-g"><span>Unity</span></a>
+        <a href="livro-2-4.html" class="livro-botao cor-vermelha tamanho-m"><span>HTML e CSS</span></a>
+      </div>
+    </section>
+
+    <!-- 1º ANDAR (Base - Onde a página inicia) -->
+    <section class="prateleira">
+      <div class="nicho">
+        <a href="livro-1.html" class="livro-botao cor-vermelha tamanho-g"><span>Java</span></a>
+        <a href="livro-2.html" class="livro-botao cor-azul"><span>Python</span></a>
+        <a href="./pages/javaScript.html" class="livro-botao cor-verde tamanho-m"><span>JavaScript</span></a>
+      </div>
+      <div class="nicho">
+        <div class="pilha-decorativa">
+          <div class="livro-deitado cor-verde"></div>
+          <div class="livro-deitado cor-dourada"></div>
+        </div>
+      </div>
+      <div class="nicho"></div>
+
+      <div class="instruction">
+        <img src="./img/pergaminhoInstrucoes.png" alt="imagem de um pergaminho">
+        <p>Role o scroll para cima para subir</p>
+      </div>
+      <div class="aviso">
+        <img src="./img/pergaminhoInstrucoes.png" alt="imagem de um pergaminho">
+        <p>Alguns livros ainda não foram escritos, logo não conseguirá abri-los</p>
+      </div>
+    </section>
+    <!-- Rodapé da estante -->
+    <footer class="rodape-estante"></footer>
+
+  </main>
+
+  <script src="./script/script.js"></script>
+</body>
+
+</html>
